@@ -1,0 +1,24 @@
+name: GriefSpy
+version: '${version}'
+main: com.nqind.griefspy.plugin.GriefSpyPlugin
+api-version: '26.3'
+description: Detects griefing live with a trained machine-learning model.
+author: Noorquacker
+website: https://github.com/Noorquacker/GriefSpy
+softdepend: [CoreProtect]
+commands:
+  griefspy:
+    description: GriefSpy scores, status and admin commands.
+    usage: /griefspy <score <player>|status|reload|testwebhook>
+    aliases: [gspy]
+    permission: griefspy.admin
+permissions:
+  griefspy.admin:
+    description: Use /griefspy.
+    default: op
+  griefspy.bypass:
+    description: Never scored, warned or banned by GriefSpy.
+    default: op
+  griefspy.notify:
+    description: Receive GriefSpy alerts in chat.
+    default: op

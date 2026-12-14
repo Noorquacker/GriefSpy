@@ -1,0 +1,79 @@
+# GriefSpy configuration. Apply changes with /griefspy reload (storage.* needs a restart).
+
+# Which bundled model scores players: logreg (logistic regression, default) or xgb (gradient-boosted trees).
+model: logreg
+
+# Score the thresholds are applied to:
+#   smoothed = mean of the player's window scores over the last 5 minutes (default, fewer one-off alerts)
+#   raw      = the latest 10-minute window score
+score: smoothed
+
+# Thresholds in [0, 1]. "default" = the value in the model's constants.json for the chosen model and score mode
+#   logreg: smoothed warn 0.5072 / ban 0.9586, raw warn 0.5556 / ban 0.9719
+#   xgb:    smoothed warn 0.1637 / ban 0.4939, raw warn 0.1794 / ban 0.5709
+# The warn defaults give ~1 false alert per active player-hour of normal play, the ban defaults ~0.1.
+thresholds:
+  warn: default
+  ban: default
+
+warn:
+  # Post "suspected of griefing" to the webhook (and to online players with griefspy.notify).
+  enabled: true
+
+ban:
+  # Ban automatically when the score reaches the ban threshold.
+  enabled: true
+  # Run as console. Placeholders: {player} {uuid} {world} {score} {model}
+  command: "ban {player} GriefSpy: automatic grief detection"
+
+# Minimum minutes between two warnings (and, separately, two bans) for the same player.
+cooldown-minutes: 15
+
+# Score, log and post to the webhook as usual, but never run the ban command (the webhook says "would ban").
+dry-run: false
+
+# Log every scored window (player, world, raw scores, smoothed score, decision) to the console.
+debug: false
+
+# Worlds GriefSpy watches (case-insensitive). "*" = all worlds. Actions in other worlds are ignored completely.
+worlds:
+  - "*"
+
+# Players (names or UUIDs) that are never scored, warned or banned. The griefspy.bypass permission (default: op)
+# has the same effect. Their blocks still count as "their" blocks when others break them.
+bypass: []
+
+# Breaking another player's block of these types is not counted as breaking someone else's block.
+shared-blocks:
+  - minecraft:dirt_path
+
+# Players (names or UUIDs) whose terrain-category blocks (dirt, stone, sand, ...) count as natural ground,
+# e.g. an admin who terraformed with WorldEdit. Their terrain placements are not "someone else's build" either.
+terraformers:
+  - Noorquacker
+
+webhook:
+  # Discord webhook URL. Empty = alerts are only logged to the console.
+  url: ""
+  username: GriefSpy
+  # Text put in front of every message, e.g. "<@&123456789012345678>" to ping a role.
+  mention: ""
+  # Up to this many recent actions (with coordinates) are listed in each message.
+  max-actions: 10
+
+# Also send alerts in chat to online players with the griefspy.notify permission (default: op).
+notify-in-game: true
+
+coreprotect:
+  # If CoreProtect is installed, ask it who last changed a block GriefSpy has never seen change
+  # (history from before GriefSpy was installed).
+  enabled: true
+  # How far back to look, in days. 0 = all of CoreProtect's history.
+  lookup-days: 0
+
+storage:
+  # SQLite file inside plugins/GriefSpy/.
+  file: griefspy.db
+  # In-memory cache sizes (entries per world). ~40 bytes per block entry.
+  block-cache: 500000
+  cube-cache: 100000

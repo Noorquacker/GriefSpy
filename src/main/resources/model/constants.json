@@ -1,0 +1,72 @@
+{
+ "window_s": 600,
+ "stride_s": 60,
+ "min_events": 5,
+ "cell": 16,
+ "shrink_k": 10,
+ "smooth_s": 300,
+ "session_gap_s": 1800,
+ "fluid_collapse": {
+  "radius_cells": 8,
+  "window_s": 30,
+  "fluids": [
+   "bubble_column",
+   "lava",
+   "water"
+  ],
+  "products": [
+   "basalt",
+   "cobblestone",
+   "obsidian",
+   "stone"
+  ],
+  "washable_categories": [
+   "plant",
+   "light",
+   "redstone"
+  ]
+ },
+ "categories": [
+  "fluid",
+  "fire",
+  "explosive",
+  "colored",
+  "redstone",
+  "utility",
+  "light",
+  "plant",
+  "wood",
+  "terrain",
+  "building"
+ ],
+ "category_rules_note": "unknown block names: first matching regex in src/grief/materials.py order; materials.json covers every name seen in the logs",
+ "default_shared_blocks": [
+  "minecraft:dirt_path"
+ ],
+ "default_terraformers": [
+  "Noorquacker"
+ ],
+ "thresholds": {
+  "logreg": {
+   "raw": {
+    "notify": 0.5555692512371194,
+    "action": 0.9719198620316396
+   },
+   "smooth": {
+    "notify": 0.5071698431135138,
+    "action": 0.9586496710457248
+   }
+  },
+  "xgb": {
+   "raw": {
+    "notify": 0.179373976594837,
+    "action": 0.5708572755323179
+   },
+   "smooth": {
+    "notify": 0.16365086496535233,
+    "action": 0.49392309545142743
+   }
+  }
+ },
+ "threshold_note": "notify = 1 false alert per active benign player-hour, action = 0.1 (on training players, out-of-fold); 'smooth' thresholds apply to the 5-min mean score"
+}
